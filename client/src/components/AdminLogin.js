@@ -16,10 +16,13 @@ const AdminLogin = ({ onSwitch }) => {
     setErrorMsg('');
 
     try {
-      const response = await axios.post('http://34.220.147.124:5000/api/admin/login', {
-        email,
-        password,
-      });
+      const response = await axios.post(
+  `${process.env.REACT_APP_API_URL}/api/admin/login`,
+  {
+    email,
+    password,
+  }
+);
 
       const userData = response.data;
       console.log("userData: ", userData);
@@ -42,7 +45,7 @@ const AdminLogin = ({ onSwitch }) => {
 
   return (
     <div className="admin-login-page">
-      {/* ✅ Navbar */}
+      {/* Navbar */}
       <nav className="navbar">
     <div className="navbar-left" onClick={() => navigate('/')}>
       Vinsys

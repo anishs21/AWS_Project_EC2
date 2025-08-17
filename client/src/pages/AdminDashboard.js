@@ -20,16 +20,17 @@ function AdminDashboard() {
     }
 
     const fetchData = async () => {
-      try {
-        const res = await axios.get('http://34.220.147.124:5000/api/enquiries');
-        setEnquiries(res.data);
-      } catch (err) {
-        alert('Failed to fetch enquiries');
-        console.error(err);
-      } finally {
-        setLoading(false);
-      }
-    };
+  try {
+    const res = await axios.get(`${process.env.REACT_APP_API_URL}/api/enquiries`);
+    setEnquiries(res.data);
+  } catch (err) {
+    alert('Failed to fetch enquiries');
+    console.error(err);
+  } finally {
+    setLoading(false);
+  }
+};
+
 
     fetchData();
   }, [navigate]);

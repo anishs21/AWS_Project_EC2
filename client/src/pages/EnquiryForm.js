@@ -26,23 +26,24 @@ function EnquiryForm() {
     setForm({ ...form, [e.target.name]: e.target.value });
 
   const handleSubmit = async (e) => {
-    e.preventDefault();
-    try {
-      await axios.post('http://34.220.147.124:5000/api/enquiry', form); // ✅ Update port to match backend
-      setSubmitted(true);
-      setForm({
-        firstName: '',
-        lastName: '',
-        email: '',
-        phone: '',
-        message: ''
-      });
-      setTimeout(() => setSubmitted(false), 3000);
-    } catch (error) {
-      alert('❌ Failed to submit enquiry. Please try again.');
-      console.error(error);
-    }
-  };
+  e.preventDefault();
+  try {
+    await axios.post(`${process.env.REACT_APP_API_URL}/api/enquiry`, form);
+    setSubmitted(true);
+    setForm({
+      firstName: '',
+      lastName: '',
+      email: '',
+      phone: '',
+      message: ''
+    });
+    setTimeout(() => setSubmitted(false), 3000);
+  } catch (error) {
+    alert('❌ Failed to submit enquiry. Please try again.');
+    console.error(error);
+  }
+};
+
 
   const faqs = [
     {

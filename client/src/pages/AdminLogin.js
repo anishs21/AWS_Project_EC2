@@ -42,7 +42,7 @@ function AdminLogin() {
 
     setLoading(true);
     try {
-      const res = await axios.post('http://34.220.147.124:5000/api/login', form);
+      const res = await axios.post(`${process.env.REACT_APP_API_URL}/api/login`, form);
       localStorage.setItem('token', res.data.token);
       alert('Login successful!');
     } catch (err) {
@@ -50,7 +50,7 @@ function AdminLogin() {
     } finally {
       setLoading(false);
     }
-  };
+  }; 
 
   return (
     <div className="login-container">

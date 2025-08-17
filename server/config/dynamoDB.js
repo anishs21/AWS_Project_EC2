@@ -9,7 +9,7 @@ AWS.config.update({
 });
 
 const dynamoClient = new AWS.DynamoDB.DocumentClient();
-const USERS_TABLE = "VinsysUsers";
-const ENQUIRY_TABLE = "VinsysEnquiries";
+const USERS_TABLE = "USERS_TABLE";
+const ENQUIRY_TABLE = "ENQUIRY_TABLE";
 
 export { dynamoClient, USERS_TABLE, ENQUIRY_TABLE };

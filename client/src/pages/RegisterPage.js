@@ -25,7 +25,7 @@ const RegisterPage = () => {
     setErrorMsg('');
 
     try {
-      const response = await axios.post('http://34.220.147.124:5000/api/user/register', form);
+      const response = await axios.post(`${process.env.REACT_APP_API_URL}/api/user/register`, form);
       alert('Registration successful!');
       navigate('/');
     } catch (error) {
@@ -34,7 +34,7 @@ const RegisterPage = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }; 
 
   return (
     <div className="register-page">

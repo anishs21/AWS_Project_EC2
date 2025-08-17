@@ -16,10 +16,13 @@ const ClientLogin = ({ onSwitch }) => {
     setErrorMsg('');
 
     try {
-      const response = await axios.post('http://34.220.147.124:5000/api/client/login', {
-        email,
-        password,
-      });
+  const response = await axios.post(
+    `${process.env.REACT_APP_API_URL}/api/client/login`,
+    {
+      email,
+      password,
+    }
+  )
 
       const userData = response.data;
       console.log("userData: ", userData);
